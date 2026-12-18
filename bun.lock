@@ -4,7 +4,7 @@
   "workspaces": {
     "": {
       "dependencies": {
-        "@dressed/react": "^2.0.0",
+        "@dressed/react": "^2.1.0-canary.2",
         "@dressed/ws": "^0.5.0",
         "@prisma/adapter-neon": "^7.9.1",
         "@prisma/client": "^7.9.1",
@@ -15,9 +15,9 @@
         "arktype": "^2.2.3",
         "chartjs-to-image": "^1.2.2",
         "clsx": "^2.1.1",
-        "discord-api-types": "^0.38.53",
+        "discord-api-types": "^0.38.64",
         "divise": "^0.1.0",
-        "dressed": "^2.0.0",
+        "dressed": "^2.1.0-rc.1",
         "next": "^16.3.1",
         "next-auth": "^4.24.15",
         "react": "^19.2.8",
@@ -29,7 +29,7 @@
       },
       "devDependencies": {
         "@biomejs/biome": "^2.5.9",
-        "@dressed/framework": "^0.6.0",
+        "@dressed/framework": "^0.7.0-canary.1",
         "@types/node": "^26.2.0",
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.4",
@@ -44,9 +44,6 @@
     "prisma",
     "@prisma/client",
   ],
-  "overrides": {
-    "discord-api-types": "^0.38.52",
-  },
   "packages": {
     "@alloc/quick-lru": ["@alloc/quick-lru@5.2.0", "", {}, "sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw=="],
 
@@ -74,11 +71,11 @@
 
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.5.9", "", { "os": "win32", "cpu": "x64" }, "sha512-Yiq0H56LjXSSw/hd9YkXgSLQfzyDJzbzU2TezozxyNw+uKWAqOtqGVvBfzKRRDiaFF5avGAhHdWKx7LtDOShUw=="],
 
-    "@dressed/framework": ["@dressed/framework@0.6.0", "", { "dependencies": { "@dressed/matcher": "^1.4.0", "esbuild": "^0.28.1", "fast-glob": "^3.3.3", "sade": "^1.8.1" }, "peerDependencies": { "dressed": "^2.0.0" }, "bin": { "dressed": "dist/bin/dressed.js" } }, "sha512-Yl1eiP9C73V0glUM1sY4TbkVtUUjNOr1qXwOQ20duO6you3PQLEKhbLdaHNGKqLO+mgGJtSZ5afmfDD9lFLS+w=="],
+    "@dressed/framework": ["@dressed/framework@0.7.0-canary.1", "", { "dependencies": { "@dressed/matcher": "^1.4.0", "esbuild": "^0.28.1", "fast-glob": "^3.3.3", "sade": "^1.8.1" }, "peerDependencies": { "dressed": "^2.0.0" }, "bin": { "dressed": "dist/bin/dressed.js" } }, "sha512-scZrpGeWgnob4QnYVoJAL+6vnDxSbYkx0iJ5mSnHrjA9YvQDxU2PlsArP5E1EvUJ+e4WlkOwp7UYNMFPTQEgyg=="],
 
     "@dressed/matcher": ["@dressed/matcher@1.4.0", "", {}, "sha512-hAM5KaaGrhmMFr1Fd+KCQep6VnODcxInnIXATAbyJo64XN56pM20UvccWVhrIR6Hk2fFZUI69eJ0ehzK4rKxnw=="],
 
-    "@dressed/react": ["@dressed/react@2.0.0", "", { "dependencies": { "@types/react": "^19.2.17", "@types/react-reconciler": "^0.33.0", "discord-api-types": "^0.38.49", "react-reconciler": "npm:@dressed/react-reconciler" }, "peerDependencies": { "dressed": "^2.0.0", "react": "^19.2.7" } }, "sha512-gYa5MhX2zXfmiQQ58OrtwYsJWor4iN2VAYN0ERUlsiBuowHliBdE1Y54kYaVX2+OFSp3tg31vR9d32pWgNRgHg=="],
+    "@dressed/react": ["@dressed/react@2.1.0-canary.2", "", { "dependencies": { "@types/react": "^19.2.17", "@types/react-reconciler": "^0.33.0", "discord-api-types": "^0.38.49", "react-reconciler": "npm:@dressed/react-reconciler" }, "peerDependencies": { "dressed": "^2.0.0", "react": "^19.2.7" } }, "sha512-MTJ2oTYGn/RYEyT4/zPTOr2Y4J9oyIYVKOGCgteMLBmGNPleaNh5rCKARALdnflRVasfNkcIauhNvjxUD1aPag=="],
 
     "@dressed/ws": ["@dressed/ws@0.5.0", "", { "dependencies": { "discord-api-types": "^0.38.49" }, "peerDependencies": { "dressed": "^2.0.0" } }, "sha512-pfl28rdK+1oCfo1ShvIBoCX9mNSpt7ohlE7Eri3fSSexYVF+mU7IIrON/s2U16YrbZ9nc1Okmizvp6XK61fnXQ=="],
 
@@ -470,13 +467,13 @@
 
     "detect-libc": ["detect-libc@2.1.2", "", {}, "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="],
 
-    "discord-api-types": ["discord-api-types@0.38.53", "", {}, "sha512-HL1zz/UuZ+bbJjA/X8Kbxx9gk8v9rJAbTeWRNYKmIdjwJ7EovjlHgoJTxcLpATfNJ+AonOtMdy3Y5MVIJAAd/A=="],
+    "discord-api-types": ["discord-api-types@0.38.64", "", {}, "sha512-86cY141WU4rnn8sa0wBrfth/p3k5fIxUSu4qAMD1R0gzDWlBfDGEhxT/mk7x4HXQ0SLSp8qpuYebbP6rUgydGg=="],
 
     "divise": ["divise@0.1.0", "", {}, "sha512-QoUuBe6ILb+JffmsRps9Iw8FPckXLqECxmRa98dVum9jBvrZnUJUFxJcwibjcKi26EbgKDU9s0S169f3N6iomg=="],
 
     "dotenv": ["dotenv@17.3.1", "", {}, "sha512-IO8C/dzEb6O3F9/twg6ZLXz164a2fhTnEWb95H23Dm4OuN+92NmEAlTrupP9VW6Jm3sO26tQlqyvyi4CsnY9GA=="],
 
-    "dressed": ["dressed@2.0.0", "", { "dependencies": { "discord-api-types": "^0.38.49", "magic-bytes.js": "^1.12.1" } }, "sha512-IUoir9Ga+ZYPNf34KH7eAjlAVwzWvsKCWiGafQyYXUsdFCtiLJZpf3O4JtrufD/MPd9fM/8ZzbAww5PtpEAA2A=="],
+    "dressed": ["dressed@2.1.0-rc.1", "", { "dependencies": { "discord-api-types": "^0.38.64", "magic-bytes.js": "^1.12.1" } }, "sha512-3LredmlqyUHcSTVeY37QVI0BiTpDP/pRxyf172jN1n8ZOQ57UDCxeqmm3WRChM/rE43QiYA8pzEfAoDbC+tprA=="],
 
     "dunder-proto": ["dunder-proto@1.0.1", "", { "dependencies": { "call-bind-apply-helpers": "^1.0.1", "es-errors": "^1.3.0", "gopd": "^1.2.0" } }, "sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A=="],
 
@@ -774,12 +771,6 @@
 
     "zeptomatch": ["zeptomatch@2.1.0", "", { "dependencies": { "grammex": "^3.1.11", "graphmatch": "^1.1.0" } }, "sha512-KiGErG2J0G82LSpniV0CtIzjlJ10E04j02VOudJsPyPwNZgGnRKQy7I1R7GMyg/QswnE4l7ohSGrQbQbjXPPDA=="],
 
-    "@dressed/react/@types/react": ["@types/react@19.2.17", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-MXfmqaVPEVgkBT/aY0aGCkRWWtByiYQXo3xdQ8r5RzuFrPiRn8Gar2tQdXSUQ2GKV3bkXckek89V8wQBY2Q/Aw=="],
-
-    "@dressed/react/discord-api-types": ["discord-api-types@0.38.52", "", {}, "sha512-uwe9EKfbjsmgWc2fdFjvDbj+dQqx3lp7wqDCmIha0jInuU+xeQjkCK9tMMn+p7RXfdVQORCInq4cD3U2ymDmyg=="],
-
-    "@dressed/ws/discord-api-types": ["discord-api-types@0.38.52", "", {}, "sha512-uwe9EKfbjsmgWc2fdFjvDbj+dQqx3lp7wqDCmIha0jInuU+xeQjkCK9tMMn+p7RXfdVQORCInq4cD3U2ymDmyg=="],
-
     "@neondatabase/serverless/@types/node": ["@types/node@22.19.1", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-LCCV0HdSZZZb34qifBsyWlUmok6W7ouER+oQIGBScS8EsZsQbrtFTUrDX4hOl+CS6p7cnNC4td+qrSVGSCTUfQ=="],
 
     "@prisma/engines/@prisma/get-platform": ["@prisma/get-platform@7.9.1", "", { "dependencies": { "@prisma/debug": "7.9.1" } }, "sha512-PK8R60YZRQvYxBrGG9i7l2/rFyzy+2MuI1dKtmtrCqPH8YpiJx/MfiC7LRzX5786rZDEv7BngcjfIJW4/9ADuw=="],
@@ -814,11 +805,7 @@
 
     "@visx/vendor/d3-array": ["d3-array@3.2.1", "", { "dependencies": { "internmap": "1 - 2" } }, "sha512-gUY/qeHq/yNqqoCKNq4vtpFLdoCdvyNpWoC/KNjhGbhDuQpAM9sIQQKkXSNpXa9h5KySs/gzm7R88WkUutgwWQ=="],
 
-    "abseil/discord-api-types": ["discord-api-types@0.38.52", "", {}, "sha512-uwe9EKfbjsmgWc2fdFjvDbj+dQqx3lp7wqDCmIha0jInuU+xeQjkCK9tMMn+p7RXfdVQORCInq4cD3U2ymDmyg=="],
-
     "c12/jiti": ["jiti@2.6.1", "", { "bin": { "jiti": "lib/jiti-cli.mjs" } }, "sha512-ekilCSN1jwRvIbgeg/57YFh8qQDNbwDb9xT/qu2DAHbFFZUicIl4ygVaAvzveMhMVr3LnpSKTNnwt8PoOfmKhQ=="],
-
-    "dressed/discord-api-types": ["discord-api-types@0.38.52", "", {}, "sha512-uwe9EKfbjsmgWc2fdFjvDbj+dQqx3lp7wqDCmIha0jInuU+xeQjkCK9tMMn+p7RXfdVQORCInq4cD3U2ymDmyg=="],
 
     "named-placeholders/lru-cache": ["lru-cache@7.18.3", "", {}, "sha512-jumlc0BIUrS3qJGgIkWZsyfAM7NCWiBcCDhnd+3NNM5KbBmLTgHVfWBcg6W+rLUsIpzpERPsvwUP7CckAQSOoA=="],
 
