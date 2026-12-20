@@ -4,7 +4,7 @@
   "workspaces": {
     "": {
       "dependencies": {
-        "@dressed/react": "^2.1.0-canary.2",
+        "@dressed/react": "2.1.0-canary.3",
         "@dressed/ws": "^0.5.0",
         "@prisma/adapter-neon": "^7.9.1",
         "@prisma/client": "^7.9.1",
@@ -75,7 +75,7 @@
 
     "@dressed/matcher": ["@dressed/matcher@1.4.0", "", {}, "sha512-hAM5KaaGrhmMFr1Fd+KCQep6VnODcxInnIXATAbyJo64XN56pM20UvccWVhrIR6Hk2fFZUI69eJ0ehzK4rKxnw=="],
 
-    "@dressed/react": ["@dressed/react@2.1.0-canary.2", "", { "dependencies": { "@types/react": "^19.2.17", "@types/react-reconciler": "^0.33.0", "discord-api-types": "^0.38.49", "react-reconciler": "npm:@dressed/react-reconciler" }, "peerDependencies": { "dressed": "^2.0.0", "react": "^19.2.7" } }, "sha512-MTJ2oTYGn/RYEyT4/zPTOr2Y4J9oyIYVKOGCgteMLBmGNPleaNh5rCKARALdnflRVasfNkcIauhNvjxUD1aPag=="],
+    "@dressed/react": ["@dressed/react@2.1.0-canary.3", "", { "dependencies": { "@types/react": "^19.2.17", "@types/react-reconciler": "^0.33.0", "discord-api-types": "^0.38.64", "react-reconciler": "npm:@dressed/react-reconciler" }, "peerDependencies": { "dressed": "^2.0.0", "react": "^19.2.7" } }, "sha512-lFNXf3A7w8fpli2H9DXtEQ0jG1hPPwMbZcIolCbBtdAmmmZpGSvOb8FNc8T/1RWHUO2L3f5RHM2qDqejA+ISOg=="],
 
     "@dressed/ws": ["@dressed/ws@0.5.0", "", { "dependencies": { "discord-api-types": "^0.38.49" }, "peerDependencies": { "dressed": "^2.0.0" } }, "sha512-pfl28rdK+1oCfo1ShvIBoCX9mNSpt7ohlE7Eri3fSSexYVF+mU7IIrON/s2U16YrbZ9nc1Okmizvp6XK61fnXQ=="],
 
