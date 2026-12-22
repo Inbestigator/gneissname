@@ -82,13 +82,6 @@ export default async function history(interaction: CommandInteraction<typeof con
     <MediaGallery>
       <MediaGalleryItem media="attachment://credit-history.png" />
     </MediaGallery>,
-    {
-      files: [
-        {
-          name: "credit-history.png",
-          data: await chart.toBinary(),
-        },
-      ],
-    },
+    { files: [{ name: "credit-history.png", data: await chart.toBinary() }] },
   );
 }

@@ -6,6 +6,9 @@ import {
   Container,
   createMessage,
   editMessage,
+  MenuActionItem,
+  OverflowMenu,
+  OverflowMenuGroup,
   Section,
   Separator,
 } from "@dressed/react";
@@ -170,7 +173,7 @@ export function TriviaGame({
 }>) {
   return (
     <Container>
-      <Section accessory={<Button emoji={{ name: "🗳️" }} custom_id="suggest" style="Secondary" />}>## Trivia!</Section>
+      ## Trivia!{"\n"}
       {game.question}
       <ActionRow>
         {game.answers.map((answer) => (
@@ -195,12 +198,17 @@ function ResponsesSection({ responses, answerIds }: Readonly<{ responses: Trivia
   return (
     <Section
       accessory={
-        <Button
-          emoji={{ name: "📊" }}
-          disabled={responses.length === 0}
-          custom_id={`trivia-details-${answerIds.map((id) => counts[id].length || 0).join("-")}`}
-          style="Secondary"
-        />
+        <OverflowMenu>
+          <OverflowMenuGroup>
+            <MenuActionItem
+              emoji={{ name: "📊" }}
+              custom_id={`trivia-details-${answerIds.map((id) => counts[id].length || 0).join("-")}`}
+              label="Open responses"
+              disabled={responses.length === 0}
+            />
+            <MenuActionItem emoji={{ name: "🗳️" }} custom_id="suggest" label="Suggest a question" />
+          </OverflowMenuGroup>
+        </OverflowMenu>
       }
     >
       ##{" "}

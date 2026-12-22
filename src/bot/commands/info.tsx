@@ -5,6 +5,10 @@ import {
   CollapsibleItem,
   type CommandInteraction,
   Container,
+  MenuActionItem,
+  OverflowMenu,
+  OverflowMenuGroup,
+  Section,
   Separator,
   TextDisplay,
 } from "@dressed/react";
@@ -24,6 +28,22 @@ export default function (interaction: CommandInteraction) {
           right place!
         </TextDisplay>
         Our server has channels to talk with friends, share memes, play with our bots and share your rocks.
+        <Separator />
+        <Section
+          accessory={
+            <OverflowMenu>
+              <OverflowMenuGroup>
+                <MenuActionItem url="https://www.youtube.com/@gneissname" label="YouTube" />
+                <MenuActionItem url="https://bsky.app/profile/gneiss.name" label="Bluesky" />
+                <MenuActionItem url="https://gneiss.name" label="Website" />
+                <MenuActionItem url="https://www.reddit.com/user/gneiss-name" label="Reddit" />
+                <MenuActionItem url="https://www.twitch.tv/gneiss_name" label="Twitch" />
+              </OverflowMenuGroup>
+            </OverflowMenu>
+          }
+        >
+          \🌐 Socials
+        </Section>
       </Container>
       <Container>
         <Collapsible>
@@ -53,15 +73,6 @@ export default function (interaction: CommandInteraction) {
             </TextDisplay>
             **TL;DR:**{"\n"}
             *I treat everyone like an adult and respect them, please do the same.*
-          </CollapsibleItem>
-          <CollapsibleItem label="🌐 Socials">
-            <ActionRow>
-              <Button url="https://www.youtube.com/@gneissname" label="YouTube" />
-              <Button url="https://bsky.app/profile/gneiss.name" label="Bluesky" />
-              <Button url="https://gneiss.name" label="Website" />
-              <Button url="https://www.reddit.com/user/gneiss-name" label="Reddit" />
-              <Button url="https://www.twitch.tv/gneiss_name" label="Twitch" />
-            </ActionRow>
           </CollapsibleItem>
           <CollapsibleItem label="⛏️ Gneissmp info">
             To access the server, we have a social credit system where you can gain credits by talking with the

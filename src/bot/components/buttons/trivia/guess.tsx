@@ -3,7 +3,14 @@ import type { Params } from "@dressed/matcher";
 import { Button, type ComponentInteraction, editMessage, Section } from "@dressed/react";
 import { createAppEmoji } from "dressed";
 import { Fragment } from "react";
-import { getTriviaSession, markArchived, sessionLink, TriviaGame, type TriviaResponse } from "@/bot/commands/trivia";
+import {
+  getTriviaSession,
+  markArchived,
+  sessionLink,
+  TriviaGame,
+  TriviaSession,
+  type TriviaResponse,
+} from "@/bot/commands/trivia";
 import { modCredit } from "@/bot/utils";
 import { redis } from "@/db";
 
@@ -14,24 +21,11 @@ export default async function guess(interaction: ComponentInteraction, { answerI
   const isCorrect = hash("sha1", answerId, "hex").startsWith(hashed);
 
   if (session?.messageId === interaction.message.id && responses.length < 10) {
-    const ExplanationWrapper = session.game.explanation.endsWith("please suggest one!") ? Section : Fragment;
-
     if (responses.some((a) => a.userId === interaction.user.id)) {
       return interaction.editReply(
         <>
           ## You&apos;ve already answered!{"\n"}
-          ### Explanation:{"\n"}
-          <ExplanationWrapper
-            accessory={
-              <Button
-                custom_id={`ticket-open-Answer suggestion-For "${session.correct.id}"@761777382041714690`}
-                label="Suggest"
-                emoji={{ name: "💡" }}
-              />
-            }
-          >
-            {session.game.explanation}
-          </ExplanationWrapper>
+          <Explanation session={session} />
         </>,
       );
     }
@@ -46,18 +40,7 @@ export default async function guess(interaction: ComponentInteraction, { answerI
             {"\n"}
           </>
         )}
-        ### Explanation:{"\n"}
-        <ExplanationWrapper
-          accessory={
-            <Button
-              custom_id={`ticket-open-Answer suggestion-For "${session.correct.id}"@761777382041714690`}
-              label="Suggest"
-              emoji={{ name: "💡" }}
-            />
-          }
-        >
-          {session.game.explanation}
-        </ExplanationWrapper>
+        <Explanation session={session} />
       </>,
     );
 
@@ -115,4 +98,24 @@ export default async function guess(interaction: ComponentInteraction, { answerI
       markArchived(interaction.message),
     ]);
   }
+}
+
+function Explanation({ session }: { session: TriviaSession }) {
+  const ExplanationWrapper = session.game.explanation.endsWith("please suggest one!") ? Section : Fragment;
+  return (
+    <>
+      ### Explanation:{"\n"}
+      <ExplanationWrapper
+        accessory={
+          <Button
+            custom_id={`ticket-open-Answer suggestion-For "${session.correct.id}"@761777382041714690`}
+            label="Suggest"
+            emoji={{ name: "💡" }}
+          />
+        }
+      >
+        {session.game.explanation}
+      </ExplanationWrapper>
+    </>
+  );
 }
