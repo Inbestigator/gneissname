@@ -57,7 +57,7 @@ export default function userData(interaction: CommandInteraction<typeof config>)
         )}
       </Suspense>
     </Container>,
-    { ephemeral: true },
+    { ephemeral: true, allowed_mentions: {} },
   );
   return procrastinate(userPromise, recordPromise);
 }

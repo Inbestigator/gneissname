@@ -8,8 +8,8 @@ import {
   markArchived,
   sessionLink,
   TriviaGame,
-  TriviaSession,
   type TriviaResponse,
+  type TriviaSession,
 } from "@/bot/commands/trivia";
 import { modCredit } from "@/bot/utils";
 import { redis } from "@/db";
