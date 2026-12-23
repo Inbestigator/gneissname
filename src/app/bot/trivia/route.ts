@@ -27,22 +27,21 @@ export async function GET() {
     replaceableAt,
     game: { answers, id, question },
   } = currentSession;
-  const maxAge = Math.max(0, Math.floor((replaceableAt - Date.now()) / 1000));
 
-  return NextResponse.json(
-    {
-      responses,
-      session: {
-        channelId,
-        messageId,
-        replaceableAt,
-        game: { id, question, answers: answers.map((a) => ({ id: a.id, emoji: a.emoji, text: a.text })) },
-      },
+  return NextResponse.json({
+    responses: responses.map((r) => ({
+      answerId: r.answerId,
+      emoji: r.emoji,
+      timestamp: r.timestamp,
+      userId: r.userId,
+    })),
+    session: {
+      channelId,
+      messageId,
+      replaceableAt,
+      game: { id, question, answers: answers.map((a) => ({ id: a.id, emoji: a.emoji, text: a.text })) },
     },
-    {
-      headers: { "Cache-Control": `public, max-age=${maxAge}, must-revalidate` },
-    },
-  );
+  });
 }
 
 export async function POST(req: NextRequest) {
