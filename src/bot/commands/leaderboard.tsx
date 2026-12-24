@@ -1,8 +1,8 @@
 import { type CommandInteraction, Container, TextDisplay } from "@dressed/react";
 import type { CommandConfig } from "dressed";
 import { Suspense } from "react";
+import { procrastinate } from "@/bot/utils";
 import { cache } from "@/db";
-import { procrastinate } from "../utils";
 
 export const config = {
   description: "View the users with the highest social credit",

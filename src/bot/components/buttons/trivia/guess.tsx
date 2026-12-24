@@ -106,16 +106,13 @@ function Explanation({ session }: { session: TriviaSession }) {
     <>
       ### Explanation:{"\n"}
       <ExplanationWrapper
-        accessory={
-          <Button
-            custom_id={`ticket-open-Answer suggestion-For "${session.correct.id}"@761777382041714690`}
-            label="Suggest"
-            emoji={{ name: "💡" }}
-          />
-        }
+        accessory={<Button custom_id={getSuggestPromptId(session.game)} label="Suggest" emoji={{ name: "💡" }} />}
       >
         {session.game.explanation}
       </ExplanationWrapper>
     </>
   );
 }
+
+export const getSuggestPromptId = (game: TriviaSession["game"]) =>
+  `ticket-open-Answer suggestion-For "${game.id}"@761777382041714690`;

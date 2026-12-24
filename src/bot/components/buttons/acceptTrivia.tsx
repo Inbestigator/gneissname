@@ -1,5 +1,5 @@
 import type { ComponentInteraction } from "@dressed/react";
-import { ProposalStage } from "../modals/addQuestion";
+import { ProposalStage } from "@/bot/components/modals/addQuestion";
 
 export default function acceptTrivia(interaction: ComponentInteraction) {
   return interaction.update(

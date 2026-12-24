@@ -1,8 +1,8 @@
 import type { ComponentInteraction } from "@dressed/react";
 import { Suspense } from "react";
 import { shopItems } from "@/bot/commands/shop";
+import { openTicket } from "@/bot/components/selects/ticket-open";
 import { getDBUser, modCredit, procrastinate } from "@/bot/utils";
-import { openTicket } from "../selects/ticket-open";
 
 const blockedShoppers = {
   Whitelist: ["580638706805768203", "786737189965922316"],

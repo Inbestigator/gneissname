@@ -17,6 +17,7 @@ import abseil from "abseil";
 import type { APIMessage } from "discord-api-types/v10";
 import divise from "divise";
 import { type CommandConfig, deleteAppEmoji, editMessage as dressedEditMessage, TextDisplay } from "dressed";
+import { getSuggestPromptId } from "@/bot/components/buttons/trivia/guess";
 import { prisma, redis } from "@/db";
 
 export const config = {
@@ -187,36 +188,44 @@ export function TriviaGame({
         ))}
       </ActionRow>
       <Separator />
-      <ResponsesSection responses={responses} answerIds={game.answers.map((a) => a.id)} />
+      <Section
+        accessory={
+          <OverflowMenu>
+            <OverflowMenuGroup>
+              <ResponsesItem responses={responses} answerIds={game.answers.map((a) => a.id)} />
+              <MenuActionItem emoji={{ name: "🗳️" }} custom_id="suggest" label="Suggest a question" />
+              {game.explanation.endsWith("please suggest one!") && (
+                <MenuActionItem
+                  emoji={{ name: "💡" }}
+                  custom_id={getSuggestPromptId(game)}
+                  label="Suggest an explanation"
+                  description="This question has no explanation yet"
+                />
+              )}
+            </OverflowMenuGroup>
+          </OverflowMenu>
+        }
+      >
+        ##{" "}
+        {responses
+          .sort((a, b) => Number(b.isCorrect) - Number(a.isCorrect) || a.timestamp - b.timestamp)
+          .map((r) => `<:${r.userId}_${r.isCorrect ? "" : "in"}correct:${r.emoji}>`)}
+        {"⚫".repeat(10 - responses.length)}
+      </Section>
       {isArchived && "-# This trivia has expired. However, you can still respond"}
     </Container>
   );
 }
 
-function ResponsesSection({ responses, answerIds }: Readonly<{ responses: TriviaResponse[]; answerIds: string[] }>) {
+function ResponsesItem({ responses, answerIds }: Readonly<{ responses: TriviaResponse[]; answerIds: string[] }>) {
   const counts = divise(responses, "answerId");
   return (
-    <Section
-      accessory={
-        <OverflowMenu>
-          <OverflowMenuGroup>
-            <MenuActionItem
-              emoji={{ name: "📊" }}
-              custom_id={`trivia-details-${answerIds.map((id) => counts[id].length || 0).join("-")}`}
-              label="Open responses"
-              disabled={responses.length === 0}
-            />
-            <MenuActionItem emoji={{ name: "🗳️" }} custom_id="suggest" label="Suggest a question" />
-          </OverflowMenuGroup>
-        </OverflowMenu>
-      }
-    >
-      ##{" "}
-      {responses
-        .sort((a, b) => Number(b.isCorrect) - Number(a.isCorrect) || a.timestamp - b.timestamp)
-        .map((r) => `<:${r.userId}_${r.isCorrect ? "" : "in"}correct:${r.emoji}>`)}
-      {"⚫".repeat(10 - responses.length)}
-    </Section>
+    <MenuActionItem
+      emoji={{ name: "📊" }}
+      custom_id={`trivia-details-${answerIds.map((id) => counts[id].length || 0).join("-")}`}
+      label="Open responses"
+      disabled={responses.length === 0}
+    />
   );
 }
 

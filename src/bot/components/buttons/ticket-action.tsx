@@ -1,8 +1,8 @@
 import type { Params } from "@dressed/matcher";
 import { type ComponentInteraction, Container } from "@dressed/react";
 import { createMessage, modifyChannel } from "dressed";
+import { openTicket } from "@/bot/components/selects/ticket-open";
 import { cache } from "@/db";
-import { openTicket } from "../selects/ticket-open";
 
 export const pattern = "ticket-:action(close|open){-:ticketName{-:message}{@:staff((&?\\d+,?)*)}}";
 

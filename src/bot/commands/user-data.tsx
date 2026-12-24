@@ -1,8 +1,8 @@
 import { type CommandInteraction, Container } from "@dressed/react";
 import { type CommandConfig, CommandOption } from "dressed";
 import { Suspense } from "react";
+import { procrastinate } from "@/bot/utils";
 import { cache, prisma } from "@/db";
-import { procrastinate } from "../utils";
 
 export const config = {
   description: "Snoop a user",

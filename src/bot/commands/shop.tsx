@@ -1,8 +1,8 @@
 import { Button, type CommandInteraction, Container, Section } from "@dressed/react";
 import type { CommandConfig } from "dressed";
 import { Suspense } from "react";
+import { procrastinate } from "@/bot/utils";
 import { cache } from "@/db";
-import { procrastinate } from "../utils";
 
 export const shopItems = [
   { name: "Whitelist", description: "Apply to be whitelisted on the Gneissmp.", price: 2000 },

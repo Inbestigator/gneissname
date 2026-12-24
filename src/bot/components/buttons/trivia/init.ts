@@ -1,3 +1,3 @@
 export const pattern = "trivia-init";
 
-export { default } from "../../../commands/trivia";
+export { default } from "@/bot/commands/trivia";
