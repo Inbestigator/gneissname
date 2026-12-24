@@ -199,7 +199,7 @@ export function TriviaGame({
                   emoji={{ name: "💡" }}
                   custom_id={getSuggestPromptId(game)}
                   label="Suggest an explanation"
-                  description="This question has no explanation yet"
+                  description="This question doesn't have one yet"
                 />
               )}
             </OverflowMenuGroup>
