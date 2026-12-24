@@ -115,4 +115,4 @@ function Explanation({ session }: { session: TriviaSession }) {
 }
 
 export const getSuggestPromptId = (game: TriviaSession["game"]) =>
-  `ticket-open-Answer suggestion-For "${game.id}"@761777382041714690`;
+  `ticket-open-Answer suggestion-For question ${game.id}@761777382041714690`;
