@@ -1,5 +1,6 @@
 import type { Params } from "@dressed/matcher";
 import type { ComponentInteraction } from "@dressed/react";
+import abseil from "abseil";
 import { getTriviaSession } from "@/bot/commands/trivia";
 
 export const pattern = "trivia-details-:a(\\d+){-:b(\\d+){-:c(\\d+){-:d(\\d+)}}}";
@@ -15,8 +16,18 @@ export default async function triviaDetails(interaction: ComponentInteraction, a
     return interaction.reply("You haven't answered yet!", { ephemeral: true });
   }
 
+  const line = abseil(interaction.message.components ?? []);
+
+  let guessBtn = line.find(/guess-.+/, "Button");
+  let emojisRow = "";
+
+  while (guessBtn) {
+    emojisRow += guessBtn.value.emoji?.name;
+    guessBtn = guessBtn.next("Button");
+  }
+
   return interaction.showModal(
-    generateBarGraph([args.a, args.b, args.c, args.d].map(Number).filter(Number.isInteger)),
+    `${generateBarGraph([args.a, args.b, args.c, args.d].map(Number).filter(Number.isInteger))}\n${emojisRow}`,
     { custom_id: "noop", title: "Responses" },
   );
 }
